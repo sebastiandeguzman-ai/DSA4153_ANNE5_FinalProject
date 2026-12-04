@@ -11,12 +11,12 @@ from clean_flemms import main as run_cleaning
 SRC_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SRC_DIR.parent
 
-DOWNSTREAM_SCRIPTS = [
-    ("Validation", SRC_DIR / "validator.py"),
-    ("Wave Aggregation", SRC_DIR / "aggregate_waves.py"),
-    ("2008–2024 Integration", SRC_DIR / "integrate_flemms.py"),
-    ("Statistical & Regional Analysis", SRC_DIR / "analysis.py"),
-    ("Visualization", SRC_DIR / "viz.py"),
+DOWNSTREAM_STAGES = [
+    ("Validation", [SRC_DIR / "validator.py"]),
+    ("Wave Aggregation", [SRC_DIR / "aggregate_waves.py"]),
+    ("2008–2024 Integration", [SRC_DIR / "integrate_flemms.py", "--data-dir", "data/processed"]),
+    ("Statistical & Regional Analysis", [SRC_DIR / "analysis.py"]),
+    ("Visualization", [SRC_DIR / "viz.py"]),
 ]
 
 
@@ -43,11 +43,12 @@ def main() -> None:
     if args.clean_only:
         return
 
-    for idx, (label, script) in enumerate(DOWNSTREAM_SCRIPTS, start=2):
+    for idx, (label, cmd_args) in enumerate(DOWNSTREAM_STAGES, start=2):
+        script = Path(cmd_args[0])
         if not script.exists():
             raise FileNotFoundError(f"Missing pipeline stage script: {script}")
         logging.info("Stage %d/6: Running %s (%s)", idx, label, script.name)
-        subprocess.run([sys.executable, str(script)], cwd=REPO_ROOT, check=True)
+        subprocess.run([sys.executable, *(str(a) for a in cmd_args)], cwd=REPO_ROOT, check=True)
 
     logging.info("Full FLEMMS pipeline completed successfully.")
 

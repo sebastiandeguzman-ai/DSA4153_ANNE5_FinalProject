@@ -18,7 +18,7 @@ class DataIntegrityError(Exception):
         logger.error("DataIntegrityError: %s", message)
 
 YEARS = [2008, 2013, 2019, 2024]
-WORKBOOK_PATH = "data/FLEMMS_2008-2024_integrated.xlsx"
+WORKBOOK_PATH = "data/processed/FLEMMS_2008-2024_integrated.xlsx"
 COMPOSITE_KEY = ["geography_code", "area", "age_group", "sex", "indicator", "year"]
 
 # Checklist counts of regions per wave (R08 absent in 2013) vs. what the integrated file holds.

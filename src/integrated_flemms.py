@@ -5,7 +5,7 @@ Merges FLEMMS_2008_2013_integrated.xlsx and FLEMMS_2019_2024_Integrated.xlsx
 (built from the 4 harmonized microdata PUFs) into FLEMMS_2008-2024_integrated.xlsx.
 
 Usage:
-  python3 src/integrated_flemms.py --data-dir data/processed
+  python3 src/integrated_flemms.py --data-dir data
 """
 
 from __future__ import annotations
@@ -56,16 +56,10 @@ def consolidate_flemms(in_dir: Path, out_path: Path) -> tuple[pd.DataFrame, pd.D
         counts.append(dict(stage="read", source_file=file_path.name, sheet=sheet, rows=len(df)))
         return df
 
-    def check(name: str, expected: float | int, actual: float | int, detail: str = "", tol: float = 0.0) -> None:
-        passed = abs(float(actual) - float(expected)) <= tol
+    def check(name: str, expected: float, actual: float, note: str = "", tol: float = 1e-6) -> None:
+        passed = abs(float(expected) - float(actual)) <= tol
         checks.append(
-            {
-                "check": name,
-                "expected": expected,
-                "actual": actual,
-                "status": "PASS" if passed else "FAIL",
-                "detail": detail,
-            }
+            dict(check=name, expected=expected, actual=actual, result="PASS" if passed else "FAIL", note=note)
         )
 
     a = load(f_0813, "merged")
@@ -102,7 +96,11 @@ def consolidate_flemms(in_dir: Path, out_path: Path) -> tuple[pd.DataFrame, pd.D
         tol=1e9,
     )
 
-    tables = st.groupby(["year", "indicator"], observed=False).source_table.agg(lambda s: "; ".join(sorted(set(s)))).to_dict()
+    tables = (
+        st.groupby(["year", "indicator"], observed=False)
+        .source_table.agg(lambda s: "; ".join(sorted(set(s))))
+        .to_dict()
+    )
 
     long_parts = []
     for y in (2008, 2013):
@@ -139,12 +137,16 @@ def consolidate_flemms(in_dir: Path, out_path: Path) -> tuple[pd.DataFrame, pd.D
     long["indicator_label"] = long.indicator.map(labels)
     for y, g in long.groupby("year", observed=False):
         counts.append(
-            dict(stage="tidy rows", source_file=g.source_file.iloc[0], sheet=g.source_sheet.iloc[0] + f" ({y})", rows=len(g))
+            dict(
+                stage="tidy rows",
+                source_file=g.source_file.iloc[0],
+                sheet=g.source_sheet.iloc[0] + f" ({y})",
+                rows=len(g),
+            )
         )
 
     vals = long.pivot(index=KEY, columns="year", values=["population", "count", "rate", "age_base", "source_table"])
     vals.columns = [f"{v}_{y}" for v, y in vals.columns]
-
     info = long.groupby(KEY, observed=False).agg(
         years_present=("year", lambda s: ",".join(map(str, sorted(s)))),
         n_years=("year", "size"),
@@ -240,9 +242,18 @@ def consolidate_flemms(in_dir: Path, out_path: Path) -> tuple[pd.DataFrame, pd.D
     )
     check("Sum of n_years = long rows", len(long), int(w.n_years.sum()))
     check("Rows with a reason = rows not matched in all 4 years", len(unm), int((w.unmatched_reason != "").sum()))
-    check("Max |rate - count/population*100| (pp)", 0, float((long["rate"] - long["count"] / long.population * 100).abs().max()), tol=0.01)
+    check(
+        "Max |rate - count/population*100| (pp)",
+        0,
+        float((long["rate"] - long["count"] / long.population * 100).abs().max()),
+        tol=0.01,
+    )
     for y in YEARS:
-        check(f"Non-blank rate_{y} in consolidated = long rows {y}", int((long.year == y).sum()), int(w[f"rate_{y}"].notna().sum()))
+        check(
+            f"Non-blank rate_{y} in consolidated = long rows {y}",
+            int((long.year == y).sum()),
+            int(w[f"rate_{y}"].notna().sum()),
+        )
 
     counts += [
         dict(stage="stacked long", source_file=out_path.name, sheet="stacked_long", rows=len(long)),
@@ -275,6 +286,7 @@ def consolidate_flemms(in_dir: Path, out_path: Path) -> tuple[pd.DataFrame, pd.D
         "checks": pd.DataFrame(checks),
         "region_crosswalk": cw[["code", "name", "label_2008", "label_2013", "label_2019_2024", "note"]],
     }
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     with pd.ExcelWriter(out_path, engine="openpyxl") as xw:
         for name, df in sheets.items():
             df.to_excel(xw, sheet_name=name, index=False)
@@ -292,7 +304,13 @@ def consolidate_flemms(in_dir: Path, out_path: Path) -> tuple[pd.DataFrame, pd.D
             ws.column_dimensions[col[0].column_letter].width = min(max(width + 2, 10), 45)
         ws.freeze_panes = "A2"
         for name, letter in head.items():
-            fmt = "#,##0" if name.startswith(("population", "count")) else "0.00" if name.startswith(("rate", "change_pp")) else None
+            fmt = (
+                "#,##0"
+                if name.startswith(("population", "count"))
+                else "0.00"
+                if name.startswith(("rate", "change_pp"))
+                else None
+            )
             if fmt:
                 for c in ws[letter][1:]:
                     c.number_format = fmt
@@ -315,8 +333,11 @@ def consolidate_flemms(in_dir: Path, out_path: Path) -> tuple[pd.DataFrame, pd.D
     wb.save(out_path)
 
     checks_df = pd.DataFrame(checks)
-    failed = checks_df[checks_df["status"] == "FAIL"]["check"].tolist()
-    print(f"Saved {out_path.name}: {len(w)} consolidated rows, {len(long)} long rows, {len(unm)} unmatched, {len(failed)} failed checks")
+    failed = checks_df[checks_df["result"] == "FAIL"]["check"].tolist()
+    print(
+        f"Saved {out_path.name}: {len(w)} consolidated rows, {len(long)} long rows, "
+        f"{len(unm)} unmatched, {len(failed)} failed checks"
+    )
     for f in failed:
         print("FAILED:", f)
     return w, long, checks_df
@@ -326,7 +347,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Consolidate 2008-2024 FLEMMS integrated workbooks.")
     parser.add_argument(
         "--data-dir",
-        default="data/processed",
+        default="data",
         help="Directory containing FLEMMS_2008_2013_integrated.xlsx and FLEMMS_2019_2024_Integrated.xlsx",
     )
     parser.add_argument(

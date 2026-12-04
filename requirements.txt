@@ -1,4 +1,6 @@
-﻿pandas
+pandas
 numpy
 openpyxl
 pytest
+matplotlib
+scipy

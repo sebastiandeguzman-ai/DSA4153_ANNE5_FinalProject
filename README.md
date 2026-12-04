@@ -1,10 +1,10 @@
 # DSA4153_ANNE5_FinalProject
 DSA4153 Final Project: A reproducible Python workflow for acquiring, cleaning, integrating, analyzing, and visualizing Philippine-context datasets.
 
-# Functional Literacy of Filipinos by Region, Sex, and Age Group: A 2019 and 2024 Comparison
+# Functional Literacy of Filipinos by Region, Sex, and Age Group: A 2008, 2013, 2019, and 2024 Comparison
 
 ## Overview
-While national literacy statistics often present a single unified figure for the Philippines, this broad metric obscures critical sub-national disparities. This project analyzes functional literacy rates across the country by breaking down data across three core dimensions: **Region**, **Sex**, and **Age Group**, comparing results between **2019** and **2024**.
+While national literacy statistics often present a single unified figure for the Philippines, this broad metric obscures critical sub-national disparities. This project analyzes functional literacy rates across the country by breaking down data across three core dimensions: **Region**, **Sex**, and **Age Group**, comparing results between **2008** to **2024**.
 
 By identifying specific regions and demographic groups experiencing lower functional literacy levels, this analysis aims to provide actionable insights for decision-makers, educators, and policy advocates.
 
@@ -28,6 +28,8 @@ By identifying specific regions and demographic groups experiencing lower functi
 * **Datasets:**
   * 2024 FLEMMS Statistical Table
   * 2019 FLEMMS Statistical Table
+  * 2013 FLEMMS Statistical Table
+  * 2008 FLEMMS Statistical Table
 * **References:**
   * [For every 10 Filipinos, 9 have Basic Literacy, while 7 have Functional Literacy (PSA)](https://psa.gov.ph/statistics/education-mass-media/node/1684075992)
   * [Functional Literacy Rate is Estimated at 91.6 Percent in 2019 (PSA)](https://psa.gov.ph/statistics/education-mass-media/node/163646)

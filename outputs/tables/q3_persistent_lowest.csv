@@ -1,0 +1,19 @@
+geography_code,geography_name,available_waves,bottom5_waves,waves_in_bottom5,every_available_wave,at_least_3_waves,lowest_definition
+ARMM,ARMM / BARMM,3,3,2008; 2019; 2024,True,True,Bottom 5 = n_regions - rank + 1 <= 5
+R08,Region VIII - Eastern Visayas,3,3,2008; 2019; 2024,True,True,Bottom 5 = n_regions - rank + 1 <= 5
+R09,Region IX - Zamboanga Peninsula,3,2,2008; 2024,False,False,Bottom 5 = n_regions - rank + 1 <= 5
+R13,Region XIII - Caraga,3,2,2008; 2024,False,False,Bottom 5 = n_regions - rank + 1 <= 5
+NIR,Negros Island Region (NIR),3,1,2019,False,False,Bottom 5 = n_regions - rank + 1 <= 5
+R01,Region I - Ilocos Region,3,1,2024,False,False,Bottom 5 = n_regions - rank + 1 <= 5
+R04B,MIMAROPA Region,3,1,2019,False,False,Bottom 5 = n_regions - rank + 1 <= 5
+R11,Region XI - Davao Region,3,1,2008,False,False,Bottom 5 = n_regions - rank + 1 <= 5
+R12,Region XII - SOCCSKSARGEN,3,1,2019,False,False,Bottom 5 = n_regions - rank + 1 <= 5
+CAR,Cordillera Administrative Region (CAR),3,0,,False,False,Bottom 5 = n_regions - rank + 1 <= 5
+NCR,National Capital Region (NCR),3,0,,False,False,Bottom 5 = n_regions - rank + 1 <= 5
+R02,Region II - Cagayan Valley,3,0,,False,False,Bottom 5 = n_regions - rank + 1 <= 5
+R03,Region III - Central Luzon,3,0,,False,False,Bottom 5 = n_regions - rank + 1 <= 5
+R04A,Region IV-A - CALABARZON,3,0,,False,False,Bottom 5 = n_regions - rank + 1 <= 5
+R05,Region V - Bicol Region,3,0,,False,False,Bottom 5 = n_regions - rank + 1 <= 5
+R06,Region VI - Western Visayas (Residual),3,0,,False,False,Bottom 5 = n_regions - rank + 1 <= 5
+R07,Region VII - Central Visayas (Residual),3,0,,False,False,Bottom 5 = n_regions - rank + 1 <= 5
+R10,Region X - Northern Mindanao,3,0,,False,False,Bottom 5 = n_regions - rank + 1 <= 5

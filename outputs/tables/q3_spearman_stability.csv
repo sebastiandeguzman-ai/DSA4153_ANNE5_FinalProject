@@ -1,0 +1,5 @@
+pair,n_regions_overlap,spearman_rho,note
+2008 vs. 2013,0,,n = 0 (2013 regional data unavailable)
+2013 vs. 2019,0,,n = 0 (2013 regional data unavailable)
+2019 vs. 2024,18,0.5294117647058824,n = 18 overlapping regions (descriptive rho only; no significance test)
+2008 vs. 2024,18,0.8080495356037152,n = 18 overlapping regions (descriptive rho only; no significance test)

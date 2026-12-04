@@ -163,3 +163,27 @@ def test_invalid_missing_file_raises_and_logs(tmp_path, caplog):
         with pytest.raises(FileNotFoundError, match="Missing analysis table"):
             viz.main(tables=tmp_path, figures=tmp_path / "figs")
     assert any("Missing analysis table" in rec.message for rec in caplog.records)
+
+def test_edge_tied_ranks_and_rates(tmp_path):
+    """Edge case: tied regional rates and competition ranks render cleanly."""
+    df = pd.DataFrame({
+        "geography_code": ["CAR", "NCR", "R09"],
+        "rank": [1, 1, 3],
+        "FUNC_RWCC": [80.0, 80.0, 60.0],
+    })
+    out = tmp_path / "ties.png"
+    viz.plot_region_ranking_2024(df, out_path=out)
+    assert out.exists()
+
+
+def test_invalid_duplicate_keys_raises_and_logs(caplog):
+    """Invalid case: duplicate geography_code keys raise ValueError and log."""
+    bad = pd.DataFrame({
+        "geography_code": ["CAR", "CAR"],
+        "rank": [1, 2],
+        "FUNC_RWCC": [81.2, 80.0],
+    })
+    with caplog.at_level(logging.ERROR):
+        with pytest.raises(ValueError, match="duplicate keys"):
+            viz.plot_region_ranking_2024(bad)
+    assert any("duplicate keys" in rec.message for rec in caplog.records)

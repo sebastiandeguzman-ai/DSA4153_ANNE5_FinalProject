@@ -30,7 +30,9 @@ def _fail(msg: str, exc_cls: type[Exception] = ValueError) -> None:
     raise exc_cls(msg)
 
 
-def _validate(df: pd.DataFrame, cols: list[str], name: str, need_geo: bool = False) -> str:
+def _validate(df: pd.DataFrame, cols: list[str], name: str,
+              need_geo: bool = False, key_cols: list[str] | None = None) -> str:
+    """Validate non-empty DataFrame, required columns, and optional unique key columns."""
     if df is None or not isinstance(df, pd.DataFrame) or df.empty:
         _fail(f"{name}: DataFrame is empty or None.")
     geo = ""
@@ -41,8 +43,11 @@ def _validate(df: pd.DataFrame, cols: list[str], name: str, need_geo: bool = Fal
     missing = [c for c in cols if c not in df.columns]
     if missing:
         _fail(f"{name}: missing required columns {missing}.")
+    if need_geo or key_cols is not None:
+        keys = ([geo] if need_geo else []) + (key_cols or [])
+        if keys and df.duplicated(subset=keys).any():
+            _fail(f"{name}: duplicate keys found on {keys}.")
     return geo
-
 
 def _check_bounds(values, lo: float, hi: float, name: str) -> None:
     try:

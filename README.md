@@ -6,7 +6,7 @@ DSA4153 Final Project: A reproducible Python workflow for acquiring, cleaning, i
 ## Study Group & Repository Info
 - **Study Group:** ANNE5 (Course: DSA4153)
 - **Repository URL:** https://github.com/sebastiandeguzman-ai/DSA4153_ANNE5_FinalProject
-- **Final Commit Hash:** [`<REPLACE_WITH_git_rev-parse_HEAD_AFTER_FINAL_PUSH>`](https://github.com/sebastiandeguzman-ai/DSA4153_ANNE5_FinalProject/commit/fe83bc2e0ab96ba66c0bfdfd56b59efd5ffdcad8#diff-c833e08466edbfc7cbfca0935f56f7b2bf7334ed018978b30628c9e9236a544c)
+- **Final Commit Hash:** (https://github.com/sebastiandeguzman-ai/DSA4153_ANNE5_FinalProject/commit/fe83bc2e0ab96ba66c0bfdfd56b59efd5ffdcad8#diff-c833e08466edbfc7cbfca0935f56f7b2bf7334ed018978b30628c9e9236a544c)
 
 ## Overview
 While national literacy statistics often present a single unified figure for the Philippines, this broad metric obscures critical sub-national disparities. This project analyzes functional literacy rates across the country by breaking down data across three core dimensions: **Region**, **Sex**, and **Age Group**, comparing results between **2008** to **2024**.

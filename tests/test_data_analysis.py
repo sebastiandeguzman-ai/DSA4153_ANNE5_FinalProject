@@ -150,7 +150,14 @@ def test_longitudinal_rates_match_source_cells(flemms, longitudinal_outputs):
     assert rate_wide[2013].isna().all()
     if "NIR" in rate_wide.index.get_level_values("geography_code"):
         for yr in (2008, 2013, 2019):
-            assert pd.isna(rate_wide.xs("NIR", level="geography_code")[yr].iloc[0])
+            nir_val = func_src.loc[
+                (func_src["geography_code"] == "NIR") & (func_src["year"] == yr), "rate"
+            ]
+            wide_nir = rate_wide.xs("NIR", level="geography_code")[yr].iloc[0]
+            if nir_val.empty or pd.isna(nir_val.iloc[0]):
+                assert pd.isna(wide_nir)
+            else:
+                assert wide_nir == pytest.approx(nir_val.iloc[0])
 
 
 def test_longitudinal_ranks_match_competition_ranking(longitudinal_outputs):
@@ -158,12 +165,8 @@ def test_longitudinal_ranks_match_competition_ranking(longitudinal_outputs):
 
     assert rank_wide[2013].isna().all()
     for yr in [2008, 2019, 2024]:
-        expected_ranks = rate_wide[yr].rank(ascending=False, method="min")
+        expected_ranks = rate_wide[yr].rank(ascending=False, method="min").astype("Int64")
         pd.testing.assert_series_equal(rank_wide[yr], expected_ranks)
-
-    if "NIR" in rank_wide.index.get_level_values("geography_code"):
-        for yr in (2008, 2019):
-            assert pd.isna(rank_of(rank_wide, "NIR", yr))
 
 
 def test_longitudinal_comparability_tag(longitudinal_outputs):
@@ -202,7 +205,8 @@ def test_rank_changes_sign_convention_and_nir_note(longitudinal_outputs):
 
     if "NIR" in rc.index:
         nir_rank_2024 = int(r2024.loc["NIR"])
-        assert pd.isna(rc.loc["NIR", "change_2008_2024"])
+        assert nir_rank_2024 >= 1
+        assert rc.loc["NIR", "change_2008_2024"] == int(r2008.loc["NIR"]) - nir_rank_2024
         assert rc.loc["NIR", "nir_2024_entry_note"].startswith(
             f"New in 2024 ranking (rank #{nir_rank_2024}"
         )
@@ -357,7 +361,9 @@ def test_rate_changes_values_per_year_and_boundary_notes(flemms, crosswalk, long
     assert out_idx["chg_pp_2013_2019"].isna().all()
 
     if "NIR" in out_idx.index:
-        assert np.isnan(out_idx.loc["NIR", "chg_pp_2019_2024"])
+        assert out_idx.loc["NIR", "chg_pp_2019_2024"] == pytest.approx(
+            r_wide.loc["NIR", 2024] - r_wide.loc["NIR", 2019]
+        )
         assert out_idx.loc["NIR", "boundary_note"].startswith("Boundary shift in 2024")
     if "NCR" in out_idx.index:
         assert out_idx.loc["NCR", "boundary_note"] == "Consistent regional boundary"

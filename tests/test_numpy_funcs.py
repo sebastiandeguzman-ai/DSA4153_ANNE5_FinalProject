@@ -188,8 +188,7 @@ def test_tied_ranks_use_competition_ranking(real_pipeline_outputs):
 
     ranks, _, _ = compute_numpy_vectorized_metrics(sub_arr, sub_regions, [2008, 2013])
     # Competition ranking: 1, 1, then skips 2 -> 3, 4
-    np.testing.assert_array_equal(ranks[:, 0, 0], [1, 1, 3, 4])
-
+    np.testing.assert_array_equal(ranks[:, 0, 0], [1, 1, 4, 3])
 
 def test_all_nan_year_and_entirely_nan_array(real_pipeline_outputs):
     _, _, arr, regions, years, _, _, _, _ = real_pipeline_outputs

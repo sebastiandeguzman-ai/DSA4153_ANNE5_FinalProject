@@ -20,7 +20,7 @@ By identifying specific regions and demographic groups experiencing lower functi
 ## Key Analytical Questions
 1. Which regions have the highest and lowest functional literacy rates in 2024, and how large is the gap between them?
 2. How does functional literacy differ by sex and age group in 2024, and in which regions is the gap between males and females widest?
-3. Using matching definitions, how do regional rankings differ between 2019 and 2024, and which regions stay among the lowest in both years?
+3. Which regions stay among the lowest in all four rounds, and how does the gap between the highest and lowest region change over time?
 
 ---
 

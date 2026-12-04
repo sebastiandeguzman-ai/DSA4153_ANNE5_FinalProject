@@ -1,0 +1,19 @@
+geography_code,geography_name,indicator_tag,rate_2008,rate_2013,rate_2019,rate_2024,rank_2008,rank_2013,rank_2019,rank_2024,change_2008_2013,change_2013_2019,change_2019_2024,change_2008_2024,change_2008_2019,best_rank,worst_rank,rank_range,waves_ranked,is_bottom_5_2008,is_bottom_5_2013,is_bottom_5_2019,is_bottom_5_2024
+CAR,Cordillera Administrative Region (CAR),FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),78.65207839581284,,92.03278670119555,81.17303492180487,3,,10,1,,,9,2,-7,1,10,9,3,False,,False,False
+NCR,National Capital Region (NCR),FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),86.68082807747349,,96.52958221404383,79.87627948200382,1,,1,2,,,-1,-1,0,1,2,1,3,False,,False,False
+R04A,Region IV-A - CALABARZON,FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),83.00633974068437,,95.44385970613321,77.28543202027309,2,,2,3,,,-1,-1,0,2,3,1,3,False,,False,False
+R03,Region III - Central Luzon,FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),78.01930427978218,,94.43064240988582,73.0064248878666,4,,5,4,,,1,0,-1,4,5,1,3,False,,False,False
+R04B,MIMAROPA Region,FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),67.46771003583943,,85.80145250539515,70.68687121518875,7,,15,5,,,10,2,-8,5,15,10,3,False,,True,False
+R06,Region VI - Western Visayas (Residual),FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),66.92934272000521,,93.26339682434086,70.59863964501093,9,,6,6,,,0,3,3,6,9,3,3,False,,False,False
+R10,Region X - Northern Mindanao,FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),64.31170733896758,,95.3528149435013,69.99415633626721,11,,3,7,,,-4,4,8,3,11,8,3,False,,False,False
+R02,Region II - Cagayan Valley,FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),72.46801130685257,,93.03393923126904,69.36960793994467,6,,7,8,,,-1,-2,-1,6,8,2,3,False,,False,False
+R07,Region VII - Central Visayas (Residual),FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),67.21434622720676,,89.68688998584068,67.60376585000934,8,,11,9,,,2,-1,-3,8,11,3,3,False,,False,False
+R05,Region V - Bicol Region,FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),63.11323667295392,,88.85400611552821,67.01204707294714,13,,12,10,,,2,3,1,10,13,3,3,False,,False,False
+R11,Region XI - Davao Region,FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),58.32741503300244,,92.96077193705763,66.686393925215,16,,8,11,,,-3,5,8,8,16,8,3,True,,False,False
+R12,Region XII - SOCCSKSARGEN,FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),63.35286890760953,,82.30324452247389,65.82440690806109,12,,17,12,,,5,0,-5,12,17,5,3,False,,True,False
+NIR,Negros Island Region (NIR),FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),65.0771301678749,,87.72534213106469,65.70728043972271,10,,14,13,,,1,-3,-4,10,14,4,3,False,,True,False
+ARMM,ARMM / BARMM,FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),62.1692106548957,,71.55536361279046,64.71325902215591,14,,18,14,,,4,0,-4,14,18,4,3,True,,True,True
+R01,Region I - Ilocos Region,FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),74.41268051677825,,95.09326944088586,64.26470217429144,5,,4,15,,,-11,-10,1,4,15,11,3,False,,False,True
+R13,Region XIII - Caraga,FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),60.469233743924,,92.39834175154881,63.14924272392971,15,,9,16,,,-7,-1,6,9,16,7,3,True,,False,True
+R08,Region VIII - Eastern Visayas,FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),54.18222497238939,,84.65442918049634,61.82750827300458,18,,16,17,,,-1,1,2,16,18,2,3,True,,True,True
+R09,Region IX - Zamboanga Peninsula,FUNC_RWCC (INDICATIVE: 2024 PSA comprehension-assessment revision),57.71792131969812,,87.94325488180041,59.34049987550591,17,,13,18,,,-5,-1,4,13,18,5,3,True,,False,True
